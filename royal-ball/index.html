@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Royal Ball</title>
+<meta name="claude:search" content="The Royal Ball is a children's princess game for ages three to five that needs no reading. The player helps a bunny, dragon, giraffe, unicorn and bear get ready for a party through picture puzzles, wins dress-up presents, then dances at the ball. Drawn as a bright cut-paper storybook kingdom.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Help five friends get ready, dress up, and dance at the ball. Works offline.">
+<meta name="theme-color" content="#f9b7a4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Royal Ball">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="The Royal Ball"></svg>
+<button id="home" class="round" aria-label="Back to the castle" hidden></button>
+<button id="again" class="round" aria-label="Say it again" hidden></button>
+<div id="gems" aria-hidden="true" hidden></div>
+<button id="grown" aria-label="For grown-ups: press and hold"><i></i><span>Grown-ups: hold</span></button>
+<div id="veil"></div>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+  <form>
+    <h2 id="ptitle">Who is playing?</h2>
+    <label for="pname">Princess's name</label>
+    <div class="line"><input id="pname" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false"></div>
+    <p>The name goes on the castle banner. It is saved only on this device.</p>
+    <button type="button" id="pload">Load a name voice file</button><input type="file" id="pfile" hidden>
+    <p id="pnote" role="status"></p>
+    <div id="pmore">
+      <label class="check"><input type="checkbox" id="pvoice"> Talking</label>
+      <label class="check"><input type="checkbox" id="psound"> Music and sounds</label>
+      <button type="button" id="preset">Start over from the beginning</button>
+    </div>
+    <button id="pdone">Done</button>
+  </form>
+</div>
+<script src="js/art.js"></script>
+<script src="js/lines.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/core.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/castle.js"></script>
+</body>
+</html>

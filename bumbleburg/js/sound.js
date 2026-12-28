@@ -1,4 +1,4 @@
-// All sound is made on the spot with the browser's synthesiser, so nothing has to download.
+// All sound is made on the spot with the browser's synthesiser, and the talking is recorded, see voice.js.
 'use strict';
 const Sound = (() => {
   let ac = null, sfx = null, tune = null, timer = 0, next = 0, step = 0;
@@ -30,9 +30,17 @@ const Sound = (() => {
     splash() { hiss(ac.currentTime, .35, .4, 2400); }, boom() { hiss(ac.currentTime, .6, .35, 900); note(900, ac.currentTime, .3, .05, 'sine', sfx, -600); }, bell() { const t = ac.currentTime; for (let i = 0; i < 4; i++) note(i % 2 ? 880 : 988, t + i * .14, .16, .2); },
     launch() { hiss(ac.currentTime, 2.6, .7, 500); note(80, ac.currentTime, 2.4, .3, 'sawtooth', sfx, 300); }, ufo() { const t = ac.currentTime; for (let i = 0; i < 6; i++) note(600 + (i % 2) * 180, t + i * .13, .15, .15, 'sine'); },
   };
-  function say(text) {                                            // read-aloud uses the voices already on the device
+  function device(text) {                                         // only if the recordings could not be loaded
     const q = window.speechSynthesis; if (!q) return; q.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = .92; u.pitch = 1.1; const v = q.getVoices().filter(k => /^en/.test(k.lang) && k.localService); const w = v.find(k => /samantha|karen|google us/i.test(k.name)); if (w) u.voice = w; q.speak(u);
   }
+  // the exact numbers stay on the screen, and the recordings say what they mean
+  const spoken = t => t.replace(/This road (?:makes|carries) [\d,.]+ (power|water), and [\d,.]+ is wanted\./, 'This road needs more $1 than it has.')
+    .replace(/This road has [\d,.]+ (power|water), and [\d,.]+ is being used\.(.*)$/, (m, k, rest) => rest.trim() ? (k === 'water' ? 'Not enough water!' : rest) : `There is plenty of ${k} on this road.`);
+  let talking = 0;
+  async function say(text) {
+    const me = ++talking; if (window.speechSynthesis) speechSynthesis.cancel(); if (tune) { apply(); tune.gain.value *= .35; }
+    const said = await Voice.speak(ac, spoken(text)); if (!said && me === talking) device(text); if (me === talking) apply();
+  }
   document.addEventListener('visibilitychange', () => { if (!ac) return; document.hidden ? ac.suspend() : ac.resume(); });
-  return { state: S, wake, apply, say, play(k) { if (ac && S.on && ac.state === 'running') play[k](); }, hush() { window.speechSynthesis && speechSynthesis.cancel(); } };
+  return { state: S, wake, apply, say, play(k) { if (ac && S.on && ac.state === 'running') play[k](); }, hush() { talking++; Voice.stop(); apply(); window.speechSynthesis && speechSynthesis.cancel(); } };
 })();

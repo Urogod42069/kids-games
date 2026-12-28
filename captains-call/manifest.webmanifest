@@ -1,0 +1,2 @@
+{ "name": "Captain's Call", "short_name": "Captain's Call", "description": "You are the captain. Your crew brings you 50 puzzles, and you decide what to do.", "id": "./", "start_url": "./index.html", "scope": "./", "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "background_color": "#2a8794", "theme_color": "#2a8794",
+  "icons": [ { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" } ] }
